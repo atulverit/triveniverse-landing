@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triveniverse</title>
+<meta name="description" content="Triveniverse provides RDPMS, remote diagnostics and predictive maintenance for metro and railway rolling stock in India. Trusted by DMRC, Keolis, Pune Metro and L&amp;T.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='50 690 610 365'%3E%3Crect x='50' y='690' width='610' height='365' rx='60' fill='%23f5efe2'/%3E%3Cg fill='none' stroke-linejoin='round'%3E%3Cpath d='M100 872A105 105 0 0 1 278.5 797L431.5 947A105 105 0 0 0 610 872A105 105 0 0 0 431.5 797L278.5 947A105 105 0 0 1 100 872' stroke='%231c3a6b' stroke-width='72'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a conservative rail-industry corporate site. Cream pages, a light header, navy for type,
+   rules and the closing bands. One typeface family, generous whitespace, line illustration instead of UI mock-ups. */
+:root {
+  color-scheme: light;
+  --cream: #f5efe2;
+  --cream-2: #fbf8f1;
+  --cream-3: #ece3cf;
+  --navy: #13284a;
+  --navy-deep: #0c1b33;
+  --ink: #1a2433;
+  --muted: #5d6573;
+  --line: #ddd3bd;
+  --font: "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --wrap: 1240px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+img, svg { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+h1, h2, h3 { font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; color: var(--navy); letter-spacing: -.012em; }
+h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); font-weight: 600; letter-spacing: -.022em; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; font-weight: 400; }
+.kicker { display: flex; align-items: center; gap: 12px; font-size: .88rem; font-weight: 600; color: var(--navy); }
+.kicker::before { content: ""; width: 28px; height: 2px; background: var(--navy); }
+section { padding: 100px 0; }
+.head { display: grid; gap: 16px; margin-bottom: 52px; max-width: 760px; }
+.more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .95rem; color: var(--navy); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.more::after { content: "\2192"; transition: transform .2s; }
+.more:hover::after { transform: translateX(3px); }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: .95rem; padding: 14px 26px; border: 1.5px solid var(--navy); color: var(--navy); }
+.btn.solid { background: var(--navy); color: var(--cream-2); }
+.btn:hover { background: var(--navy-deep); border-color: var(--navy-deep); color: var(--cream-2); }
+
+/* Logo */
+.logo { --logo-ink: var(--navy); --logo-bg: var(--cream-2); display: block; }
+.logo .band { stroke: var(--logo-ink); }
+.logo .core, .logo .halo { stroke: var(--logo-bg); }
+.logo .cut { fill: var(--logo-bg); }
+
+/* Header */
+.utility { background: var(--navy-deep); color: #c9cfd9; font-size: .8rem; }
+.utility .wrap { display: flex; justify-content: flex-end; gap: 26px; min-height: 36px; align-items: center; }
+.utility a { text-decoration: none; }
+.utility a:hover { color: #fff; }
+.site-head { position: sticky; top: 0; z-index: 30; background: var(--cream-2); border-bottom: 1px solid var(--line); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--navy); }
+.brand .logo { width: 58px; height: auto; flex: none; }
+.brand span { font-size: 1.12rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.menu { display: flex; align-items: center; gap: 34px; list-style: none; margin: 0; padding: 0; font-size: .96rem; font-weight: 500; }
+.menu a { text-decoration: none; color: var(--ink); padding: 28px 0; border-bottom: 2px solid transparent; }
+.menu a:hover { border-bottom-color: var(--navy); color: var(--navy); }
+.menu .btn { padding: 10px 20px; border-bottom: 1.5px solid var(--navy); }
+@media (max-width: 980px) { .menu li.opt, .utility { display: none; } }
+
+/* Hero */
+.hero { padding: 84px 0 0; background: var(--cream-2); border-bottom: 1px solid var(--line); overflow: hidden; }
+.hero-text { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: end; }
+.hero h1 { margin-top: 22px; }
+.hero .lede { font-size: 1.2rem; }
+.hero .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.hero-art { margin-top: 56px; }
+.hero-art svg { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .hero-text { grid-template-columns: 1fr; gap: 24px; } }
+
+/* Clients */
+.clients { padding: 56px 0; background: var(--cream-2); border-bottom: 1px solid var(--line); }
+.clients .wrap { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; }
+.clients p { color: var(--muted); font-size: .95rem; }
+.clients ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1px solid var(--line); }
+.clients li { display: grid; place-items: center; height: 116px; padding: 10px 24px; border-right: 1px solid var(--line); text-align: center; }
+.clients img { max-height: 54px; max-width: 100%; width: auto; object-fit: contain; mix-blend-mode: multiply; }
+.clients li[data-logo="dmrc"] img { max-height: 50px; }
+.clients li[data-logo="keolis"] img { max-height: 30px; }
+.clients li[data-logo="pune-metro"] img { max-height: 92px; }
+.clients li[data-logo="lt"] img { max-height: 66px; }
+.clients .name { display: none; gap: 2px; }
+.clients li.nologo .name { display: grid; }
+.clients li.nologo img { display: none; }
+.clients b { font-size: 1.25rem; font-weight: 700; color: var(--navy); }
+.clients span { font-size: .76rem; color: var(--muted); }
+@media (max-width: 900px) { .clients .wrap { grid-template-columns: 1fr; gap: 20px; } .clients ul { grid-template-columns: 1fr 1fr; border-left: 0; } .clients li { border: 1px solid var(--line); margin: -1px 0 0 -1px; } }
+
+/* Intro */
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.intro .big { font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.4; color: var(--navy); font-weight: 400; letter-spacing: -.01em; }
+.intro .body { display: grid; gap: 18px; color: var(--muted); }
+@media (max-width: 900px) { .intro { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Solutions */
+.solutions { background: var(--cream-2); border-block: 1px solid var(--line); }
+.sol-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--navy); }
+.sol { padding: 32px 28px 36px 0; display: grid; gap: 14px; align-content: start; }
+.sol + .sol { padding-left: 28px; border-left: 1px solid var(--line); }
+.sol svg { width: 44px; height: 44px; stroke: var(--navy); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sol p { color: var(--muted); font-size: .97rem; }
+@media (max-width: 960px) { .sol-grid { grid-template-columns: 1fr 1fr; } .sol, .sol + .sol { padding: 28px 24px 32px 0; border-left: 0; border-bottom: 1px solid var(--line); } .sol:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); } }
+@media (max-width: 560px) { .sol-grid { grid-template-columns: 1fr; } .sol:nth-child(even) { padding-left: 0; border-left: 0; } }
+
+/* How it works */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: f; }
+.flow li { list-style: none; counter-increment: f; position: relative; padding: 0 28px 0 0; display: grid; gap: 10px; align-content: start; }
+.flow li::before { content: counter(f); display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--navy); border-radius: 50%; font-weight: 600; color: var(--navy); background: var(--cream); position: relative; z-index: 1; }
+.flow li::after { content: ""; position: absolute; top: 22px; left: 44px; right: 0; height: 1.5px; background: var(--line); }
+.flow li:last-child::after { display: none; }
+.flow p { color: var(--muted); font-size: .97rem; }
+.flow-wrap { padding: 0; margin: 0; }
+@media (max-width: 860px) { .flow { grid-template-columns: 1fr; gap: 28px; } .flow li::after { display: none; } }
+
+/* Sectors */
+.sectors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.sector { background: var(--cream-2); border: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; }
+.sector .art { background: var(--cream-3); border-bottom: 1px solid var(--line); }
+.sector .art svg { display: block; width: 100%; height: auto; }
+.sector .txt { padding: 26px 26px 30px; display: grid; gap: 12px; align-content: start; }
+.sector p { color: var(--muted); font-size: .97rem; }
+.sector ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: .93rem; display: grid; gap: 4px; }
+@media (max-width: 960px) { .sectors { grid-template-columns: 1fr; } }
+
+/* Technology */
+.tech { background: var(--navy); color: #d5dbe5; }
+.tech h2, .tech h3 { color: var(--cream-2); }
+.tech .kicker { color: var(--cream); }
+.tech .kicker::before { background: var(--cream); }
+.tech .lede { color: #b9c2d0; }
+.tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid rgba(245,239,226,.25); }
+.tech-grid div { padding: 30px 30px 6px 0; display: grid; gap: 10px; align-content: start; }
+.tech-grid div + div { padding-left: 30px; border-left: 1px solid rgba(245,239,226,.18); }
+.tech-grid p { color: #b9c2d0; font-size: .97rem; }
+@media (max-width: 900px) { .tech-grid { grid-template-columns: 1fr; } .tech-grid div, .tech-grid div + div { padding: 24px 0; border-left: 0; border-bottom: 1px solid rgba(245,239,226,.18); } }
+
+/* Why */
+.why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+.why div { display: grid; gap: 10px; align-content: start; border-top: 1px solid var(--navy); padding-top: 20px; }
+.why p { color: var(--muted); font-size: .97rem; }
+@media (max-width: 900px) { .why { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .why { grid-template-columns: 1fr; } }
+
+/* Contact */
+.contact { background: var(--cream-2); border-top: 1px solid var(--line); }
+.contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.contact ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; color: var(--muted); }
+.contact li { padding-left: 22px; position: relative; }
+.contact li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 1.5px; background: var(--navy); }
+form { display: grid; gap: 16px; }
+label { display: grid; gap: 6px; font-size: .88rem; font-weight: 600; color: var(--navy); }
+input, select, textarea { font: inherit; font-size: .97rem; font-weight: 400; padding: 12px 14px; border: 1px solid #cdbf9f; border-radius: 0; background: #fff; color: var(--ink); }
+textarea { min-height: 110px; resize: vertical; }
+form button { justify-self: start; font: 600 .95rem var(--font); background: var(--navy); color: var(--cream-2); border: 0; padding: 14px 30px; cursor: pointer; }
+form button:hover { background: var(--navy-deep); }
+form small { color: var(--muted); font-size: .8rem; }
+@media (max-width: 860px) { .contact .wrap { grid-template-columns: 1fr; gap: 36px; } }
+
+.details { margin: 36px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.details div { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.details dt { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.details dd { margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+.details a { text-decoration: none; }
+.details a:hover { text-decoration: underline; }
+
+/* Leadership */
+.team { border-left: 2px solid var(--navy); padding: 4px 0 4px 22px; display: grid; gap: 10px; }
+.team p { color: var(--muted); }
+.team ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.team li { font-size: .85rem; font-weight: 600; color: var(--navy); border: 1px solid var(--line); background: var(--cream-2); padding: 5px 12px; }
+
+/* Footer */
+.f-contact { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; color: var(--cream-2); font-variant-numeric: tabular-nums; }
+footer { background: var(--navy-deep); color: #aeb7c6; font-size: .9rem; }
+footer .logo { --logo-ink: var(--cream); --logo-bg: var(--navy-deep); }
+footer .brand { color: var(--cream-2); }
+.f-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; padding-block: 64px 44px; }
+.f-top h4 { margin: 0 0 14px; font-size: .9rem; font-weight: 600; color: var(--cream-2); }
+.f-top ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.f-top a { text-decoration: none; }
+.f-top a:hover { color: #fff; text-decoration: underline; }
+.f-top p { max-width: 38ch; margin-top: 18px; }
+.f-bot { border-top: 1px solid rgba(245,239,226,.14); padding-block: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-size: .82rem; }
+.f-bot nav { display: flex; flex-wrap: wrap; gap: 22px; }
+.f-bot a { text-decoration: none; }
+@media (max-width: 860px) { .f-top { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .more::after { transition: none; } }
+</style>
+</head>
+<body>
+
+<!-- Triveniverse mark: colours come from --logo-ink and --logo-bg on the .logo element. -->
+
+<div class="utility">
+  <div class="wrap">
+    <a href="#sectors">Metro operators</a>
+    <a href="#sectors">Railways</a>
+    <a href="#contact">Partners &amp; investors</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Triveniverse home">
+      <svg class="logo" viewBox="58 728 594 290" aria-hidden="true"><g fill="none">
+      <path style="stroke:var(--logo-ink)" d="M610 872A105 105 0 0 0 431.5 797L278.5 947A105 105 0 0 1 100 872" stroke-width="72"/>
+      <path style="stroke:var(--logo-bg)" d="M610 872A105 105 0 0 0 431.5 797L278.5 947A105 105 0 0 1 100 872" stroke-width="28" stroke-linecap="round"/>
+      <path style="stroke:var(--logo-bg)" d="M309 827L401 917" stroke-width="104"/>
+      <path style="stroke:var(--logo-ink)" d="M100 872A105 105 0 0 1 278.5 797L431.5 947A105 105 0 0 0 610 872" stroke-width="72"/>
+      <path style="stroke:var(--logo-bg)" d="M100 872A105 105 0 0 1 278.5 797L431.5 947A105 105 0 0 0 610 872" stroke-width="28" stroke-linecap="round"/>
+    </g>
+    <rect style="fill:var(--logo-bg)" x="56" y="838" width="34" height="68"/></svg>
+      <span>Triveniverse</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="menu">
+        <li class="opt"><a href="#solutions">Solutions</a></li>
+        <li class="opt"><a href="#sectors">Sectors</a></li>
+        <li class="opt"><a href="#technology">Technology</a></li>
+        <li class="opt"><a href="#about">About us</a></li>
+        <li><a class="btn" href="#contact">Contact us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <div>
+        <p class="kicker">Remote Diagnostics &amp; Predictive Maintenance</p>
+        <h1>Keeping India's trains in service, every day</h1>
+      </div>
+      <div>
+        <p class="lede">Triveniverse RDPMS monitors the health of rolling stock in real time and predicts failures before they happen, helping metro and railway operators run more reliable, more available fleets.</p>
+        <div class="btns">
+          <a class="btn solid" href="#solutions">Our solutions</a>
+          <a class="btn" href="#contact">Speak to our team</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <svg viewBox="0 0 1600 430" role="img" aria-label="Line illustration of a metro train on a viaduct, with monitored subsystems marked: doors, HVAC, traction and brakes">
+      <defs>
+        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#ddd3bd" stroke-width="2"/></pattern>
+      </defs>
+      <!-- distant skyline -->
+      <g fill="#ece3cf">
+        <rect x="40" y="170" width="70" height="160"/><rect x="120" y="120" width="54" height="210"/><rect x="186" y="200" width="90" height="130"/>
+        <rect x="1180" y="140" width="64" height="190"/><rect x="1256" y="190" width="100" height="140"/><rect x="1368" y="110" width="58" height="220"/><rect x="1440" y="180" width="110" height="150"/>
+      </g>
+      <!-- viaduct -->
+      <rect x="0" y="330" width="1600" height="26" fill="#13284a"/>
+      <rect x="0" y="322" width="1600" height="8" fill="#5d6573"/>
+      <g fill="url(#hatch)" stroke="#13284a" stroke-width="2">
+        <path d="M230 356h70l-10 74h-50z"/><path d="M770 356h70l-10 74h-50z"/><path d="M1310 356h70l-10 74h-50z"/>
+      </g>
+      <!-- train: three cars, nose to the right -->
+      <g stroke="#13284a" stroke-width="3" stroke-linejoin="round">
+        <rect x="330" y="180" width="300" height="128" rx="12" fill="#fbf8f1"/>
+        <rect x="640" y="180" width="300" height="128" rx="12" fill="#fbf8f1"/>
+        <path d="M950 192a12 12 0 0 1 12-12h210c40 0 70 40 84 84l10 32a12 12 0 0 1-11 12H962a12 12 0 0 1-12-12z" fill="#fbf8f1"/>
+      </g>
+      <!-- windows band -->
+      <g fill="#13284a">
+        <rect x="346" y="202" width="268" height="44" rx="4"/>
+        <rect x="656" y="202" width="268" height="44" rx="4"/>
+        <path d="M966 202h196c22 0 40 18 50 44H966z"/>
+      </g>
+      <!-- doors -->
+      <g fill="#ece3cf" stroke="#13284a" stroke-width="2">
+        <rect x="400" y="202" width="38" height="102"/><rect x="522" y="202" width="38" height="102"/>
+        <rect x="710" y="202" width="38" height="102"/><rect x="832" y="202" width="38" height="102"/>
+        <rect x="1020" y="202" width="38" height="102"/>
+      </g>
+      <line x1="419" y1="202" x2="419" y2="304" stroke="#13284a" stroke-width="1.5"/><line x1="541" y1="202" x2="541" y2="304" stroke="#13284a" stroke-width="1.5"/>
+      <line x1="729" y1="202" x2="729" y2="304" stroke="#13284a" stroke-width="1.5"/><line x1="851" y1="202" x2="851" y2="304" stroke="#13284a" stroke-width="1.5"/>
+      <line x1="1039" y1="202" x2="1039" y2="304" stroke="#13284a" stroke-width="1.5"/>
+      <!-- livery stripe -->
+      <g fill="#13284a"><rect x="330" y="266" width="70" height="8"/><rect x="438" y="266" width="84" height="8"/><rect x="560" y="266" width="70" height="8"/>
+        <rect x="640" y="266" width="70" height="8"/><rect x="748" y="266" width="84" height="8"/><rect x="870" y="266" width="70" height="8"/>
+        <rect x="950" y="266" width="70" height="8"/><rect x="1058" y="266" width="210" height="8"/></g>
+      <!-- roof units -->
+      <g fill="#ece3cf" stroke="#13284a" stroke-width="2.5"><rect x="420" y="164" width="120" height="16" rx="3"/><rect x="730" y="164" width="120" height="16" rx="3"/><rect x="990" y="164" width="110" height="16" rx="3"/></g>
+      <!-- bogies -->
+      <g fill="#13284a">
+        <rect x="350" y="308" width="70" height="10"/><rect x="540" y="308" width="70" height="10"/>
+        <rect x="660" y="308" width="70" height="10"/><rect x="850" y="308" width="70" height="10"/>
+        <rect x="970" y="308" width="70" height="10"/><rect x="1160" y="308" width="70" height="10"/>
+      </g>
+      <g fill="#fbf8f1" stroke="#13284a" stroke-width="3">
+        <circle cx="365" cy="320" r="8"/><circle cx="405" cy="320" r="8"/><circle cx="555" cy="320" r="8"/><circle cx="595" cy="320" r="8"/>
+        <circle cx="675" cy="320" r="8"/><circle cx="715" cy="320" r="8"/><circle cx="865" cy="320" r="8"/><circle cx="905" cy="320" r="8"/>
+        <circle cx="985" cy="320" r="8"/><circle cx="1025" cy="320" r="8"/><circle cx="1175" cy="320" r="8"/><circle cx="1215" cy="320" r="8"/>
+      </g>
+      <!-- monitored points -->
+      <g stroke="#13284a" stroke-width="1.5" fill="none" stroke-dasharray="4 4">
+        <path d="M480 164V70h-60"/><path d="M729 230V40h80"/><path d="M885 318v40h0"/><path d="M1195 308V60h60"/>
+      </g>
+      <g fill="#13284a"><circle cx="480" cy="164" r="6"/><circle cx="729" cy="230" r="6"/><circle cx="1195" cy="308" r="6"/></g>
+      <g font-family="Libre Franklin, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#13284a">
+        <text x="300" y="76">HVAC</text><text x="818" y="46">Doors</text><text x="1264" y="66">Brakes</text>
+      </g>
+      <g font-family="Libre Franklin, Helvetica, Arial, sans-serif" font-size="15" fill="#5d6573">
+        <text x="300" y="98">Compressor load</text><text x="818" y="68">Closing time</text><text x="1264" y="88">Cylinder pressure</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="clients" aria-label="Clients">
+  <div class="wrap">
+    <p>Trusted by leading metro operators and rail infrastructure companies in India</p>
+    <ul>
+      <!-- Client logos live in assets/logos/ as <id>.svg, .png or .jpg. Missing files fall back to the name. -->
+      <li data-logo="dmrc"><img alt="DMRC, Delhi Metro Rail Corporation"><div class="name"><b>DMRC</b><span>Delhi Metro Rail Corporation</span></div></li>
+      <li data-logo="keolis"><img alt="Keolis"><div class="name"><b>Keolis</b><span>Operations &amp; maintenance</span></div></li>
+      <li data-logo="pune-metro"><img alt="Pune Metro"><div class="name"><b>Pune Metro</b><span>Metro rail, Pune</span></div></li>
+      <li data-logo="lt"><img alt="L&amp;T, Larsen &amp; Toubro"><div class="name"><b>L&amp;T</b><span>Larsen &amp; Toubro</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap intro">
+    <div>
+      <p class="kicker">About Triveniverse</p>
+      <p class="big" style="margin-top:22px">We help operators move from repairing failures to preventing them, with diagnostics built for the conditions Indian rail runs in.</p>
+    </div>
+    <div class="body">
+      <p>Every service failure starts as a small change in a component: a door that closes a little slower, a compressor that works a little harder, a bearing that runs a little warmer. On board, those signals are recorded but rarely seen in time.</p>
+      <p>Triveniverse brings that data off the train as it runs, analyses it continuously and turns it into clear maintenance actions for the depot. The result is fewer in-service failures, better fleet availability and maintenance spent where it is needed.</p>
+      <div class="team">
+        <h3>Our leadership</h3>
+        <p>Triveniverse is led by alumni of IIT Delhi and IISc Bengaluru who have worked at Amazon, Google and Qualcomm, bringing experience of building technology at global scale to Indian rail.</p>
+        <ul aria-label="Leadership background">
+          <li>IIT Delhi</li><li>IISc Bengaluru</li><li>Amazon</li><li>Google</li><li>Qualcomm</li>
+        </ul>
+      </div>
+      <a class="more" href="#solutions">Discover our solutions</a>
+    </div>
+  </div>
+</section>
+
+<section id="solutions" class="solutions">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Solutions</p>
+      <h2>One system across the maintenance cycle</h2>
+    </div>
+    <div class="sol-grid">
+      <div class="sol">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="9" width="34" height="22" rx="2"/><path d="M16 37h12M22 31v6M10 24l6-6 5 4 7-8 6 5"/></svg>
+        <h3>Remote monitoring</h3>
+        <p>Live status, location and key parameters of every connected trainset, available to the depot and the control centre.</p>
+      </div>
+      <div class="sol">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="19" cy="19" r="11"/><path d="M27 27l11 11M14 19h3l2-4 3 8 2-4h2"/></svg>
+        <h3>Remote diagnostics</h3>
+        <p>Faults reach maintenance teams with their context, probable cause and recommended checks while the train is still in service.</p>
+      </div>
+      <div class="sol">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 36h32M6 36V8"/><path d="M10 30c6-1 9-4 12-9s7-9 14-10" /><path d="M30 11h6v6" /></svg>
+        <h3>Predictive maintenance</h3>
+        <p>Early warning of developing failures in doors, HVAC, traction, brakes and auxiliaries, ranked by urgency.</p>
+      </div>
+      <div class="sol">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="22" width="7" height="14"/><rect x="18.5" y="14" width="7" height="22"/><rect x="31" y="8" width="7" height="28"/></svg>
+        <h3>Fleet reliability analytics</h3>
+        <p>Health scores, repeat defects, MKBF and availability for depot reviews and management reporting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">How it works</p>
+      <h2>From on-board data to a maintenance decision</h2>
+      <p class="lede">RDPMS works alongside the train's existing electronics. Operations and driving remain unchanged.</p>
+    </div>
+    <ol class="flow flow-wrap">
+      <li><h3>Acquire</h3><p>An on-board unit collects data from the train control and management system and from subsystem sensors.</p></li>
+      <li><h3>Transmit</h3><p>Data is sent securely over the mobile network and buffered through tunnels and areas without coverage.</p></li>
+      <li><h3>Analyse</h3><p>Our AI models compare each car with its fleet and its own history to detect and predict failures.</p></li>
+      <li><h3>Act</h3><p>Depot teams receive prioritised work lists; the control centre sees which trainsets are fit for service.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sectors" class="solutions">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Sectors</p>
+      <h2>Serving urban transit and mainline rail</h2>
+    </div>
+    <div class="sectors">
+      <article class="sector">
+        <div class="art"><svg viewBox="0 0 400 180" aria-hidden="true"><rect x="0" y="130" width="400" height="10" fill="#13284a"/><path d="M60 140h20l-4 40h-12zM320 140h20l-4 40h-12z" fill="#13284a"/><rect x="40" y="72" width="150" height="56" rx="8" fill="#fbf8f1" stroke="#13284a" stroke-width="2.5"/><path d="M196 80a8 8 0 0 1 8-8h110c22 0 38 22 44 46l2 6a6 6 0 0 1-6 6H204a8 8 0 0 1-8-8z" fill="#fbf8f1" stroke="#13284a" stroke-width="2.5"/><rect x="50" y="84" width="130" height="18" fill="#13284a"/><path d="M206 84h104c12 0 20 8 26 18H206z" fill="#13284a"/></svg></div>
+        <div class="txt">
+          <h3>Metro and urban transit</h3>
+          <p>For metro operators and their operations and maintenance partners.</p>
+          <ul><li>Nightly depot work lists and induction decisions</li><li>Live fleet availability for the control centre</li><li>Evidence for availability and reliability commitments</li></ul>
+        </div>
+      </article>
+      <article class="sector">
+        <div class="art"><svg viewBox="0 0 400 180" aria-hidden="true"><path d="M0 150h400" stroke="#13284a" stroke-width="4"/><path d="M0 162h400" stroke="#13284a" stroke-width="2" stroke-dasharray="14 10"/><path d="M0 40h400" stroke="#5d6573" stroke-width="1.5"/><path d="M120 40l20 30h40l20-30" stroke="#13284a" stroke-width="2" fill="none"/><path d="M70 82h230l30 24v36H70z" fill="#fbf8f1" stroke="#13284a" stroke-width="2.5" stroke-linejoin="round"/><rect x="84" y="94" width="150" height="20" fill="#13284a"/><path d="M250 94h44l20 20h-64z" fill="#13284a"/><g fill="#fbf8f1" stroke="#13284a" stroke-width="2.5"><circle cx="105" cy="146" r="8"/><circle cx="135" cy="146" r="8"/><circle cx="265" cy="146" r="8"/><circle cx="295" cy="146" r="8"/></g></svg></div>
+        <div class="txt">
+          <h3>Mainline railways</h3>
+          <p>For locomotives, EMU and MEMU fleets, trainsets and coaching stock.</p>
+          <ul><li>Predictions mapped to shed inspection schedules</li><li>Fewer failures in section</li><li>Fleet reliability reviews at division and zone level</li></ul>
+        </div>
+      </article>
+      <article class="sector">
+        <div class="art"><svg viewBox="0 0 400 180" aria-hidden="true"><path d="M40 150h320" stroke="#13284a" stroke-width="3"/><path d="M80 150V70l60-30v110M140 150V70l60-30v110M200 150V70l60-30v110" fill="#fbf8f1" stroke="#13284a" stroke-width="2.5" stroke-linejoin="round"/><rect x="270" y="90" width="80" height="60" fill="#fbf8f1" stroke="#13284a" stroke-width="2.5"/><rect x="290" y="110" width="40" height="40" fill="#13284a"/><path d="M95 100h30M155 100h30M215 100h30M95 120h30M155 120h30M215 120h30" stroke="#13284a" stroke-width="2"/></svg></div>
+        <div class="txt">
+          <h3>Manufacturers and integrators</h3>
+          <p>For rolling stock manufacturers, EPC contractors and system integrators.</p>
+          <ul><li>Field performance of components across fleets</li><li>Support for warranty and design feedback</li><li>Monitoring from the first day of revenue service</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="technology" class="tech">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Technology</p>
+      <h2>Artificial intelligence tuned for Indian rail</h2>
+      <p class="lede">Our models are trained for the operating conditions, fleets and maintenance practices of Indian metro and mainline railways, and they improve with every maintenance action recorded.</p>
+    </div>
+    <div class="tech-grid">
+      <div><h3>Local operating conditions</h3><p>Extreme summer heat, dust, monsoon humidity, crush-load peak hours, and elevated and underground alignments.</p></div>
+      <div><h3>Maintenance in context</h3><p>Predictions arrive as tasks on the inspection schedules depots already follow, not as raw probabilities.</p></div>
+      <div><h3>Continuous learning</h3><p>Every closed work order feeds back into the models, improving accuracy for each fleet over time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Why Triveniverse</p>
+      <h2>Built in India, for Indian rail</h2>
+    </div>
+    <div class="why">
+      <div><h3>Proven in service</h3><p>Trusted by DMRC, Keolis, Pune Metro and L&amp;T on fleets carrying passengers every day.</p></div>
+      <div><h3>Data stays in India</h3><p>Hosted in Indian data centres or on the operator's own premises, with role-based access control.</p></div>
+      <div><h3>Fleet independent</h3><p>Designed to work across rolling stock from different manufacturers within one platform.</p></div>
+      <div><h3>Open integration</h3><p>Connects to existing maintenance management and ERP systems through open interfaces.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Contact us</p>
+      <h2 style="margin-top:18px">Let's talk about your fleet</h2>
+      <p class="lede" style="margin-top:16px">Our team will get back to you to discuss your fleet, your depots and how RDPMS can support your maintenance objectives.</p>
+      <ul>
+        <li>Pilot projects for metro and railway fleets</li>
+        <li>On-board fitment and data requirements</li>
+        <li>Integration with existing maintenance systems</li>
+        <li>Partnership and investment enquiries</li>
+      </ul>
+      <dl class="details">
+        <div><dt>Email</dt><dd><a href="mailto:info@triveniverse.com">info@triveniverse.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+919625318889">+91 96253 18889</a></dd></div>
+      </dl>
+    </div>
+    <form id="contact-form">
+      <label for="f-name">Full name<input id="f-name" name="name" required autocomplete="name"></label>
+      <label for="f-org">Organisation<input id="f-org" name="org" autocomplete="organization"></label>
+      <label for="f-type">Subject
+        <select id="f-type" name="type">
+          <option>Metro rail</option><option>Mainline railways</option><option>Manufacturer or integrator</option><option>Partnership or investment</option><option>Other</option>
+        </select>
+      </label>
+      <label for="f-msg">Message<textarea id="f-msg" name="message"></textarea></label>
+      <button type="submit">Send message</button>
+      <small>Opens your email application with the details filled in.</small>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <a class="brand" href="#top" aria-label="Triveniverse home">
+          <svg class="logo" viewBox="58 728 594 290" aria-hidden="true" style="width:58px"><g fill="none">
+      <path style="stroke:var(--logo-ink)" d="M610 872A105 105 0 0 0 431.5 797L278.5 947A105 105 0 0 1 100 872" stroke-width="72"/>
+      <path style="stroke:var(--logo-bg)" d="M610 872A105 105 0 0 0 431.5 797L278.5 947A105 105 0 0 1 100 872" stroke-width="28" stroke-linecap="round"/>
+      <path style="stroke:var(--logo-bg)" d="M309 827L401 917" stroke-width="104"/>
+      <path style="stroke:var(--logo-ink)" d="M100 872A105 105 0 0 1 278.5 797L431.5 947A105 105 0 0 0 610 872" stroke-width="72"/>
+      <path style="stroke:var(--logo-bg)" d="M100 872A105 105 0 0 1 278.5 797L431.5 947A105 105 0 0 0 610 872" stroke-width="28" stroke-linecap="round"/>
+    </g>
+    <rect style="fill:var(--logo-bg)" x="56" y="838" width="34" height="68"/></svg>
+          <span>Triveniverse</span>
+        </a>
+        <p>Remote diagnostics and predictive maintenance for metro and railway rolling stock.</p>
+        <ul class="f-contact">
+          <li><a href="mailto:info@triveniverse.com">info@triveniverse.com</a></li>
+          <li><a href="tel:+919625318889">+91 96253 18889</a></li>
+        </ul>
+      </div>
+      <div><h4>Solutions</h4><ul><li><a href="#solutions">Remote monitoring</a></li><li><a href="#solutions">Remote diagnostics</a></li><li><a href="#solutions">Predictive maintenance</a></li><li><a href="#solutions">Reliability analytics</a></li></ul></div>
+      <div><h4>Sectors</h4><ul><li><a href="#sectors">Metro and urban transit</a></li><li><a href="#sectors">Mainline railways</a></li><li><a href="#sectors">Manufacturers and integrators</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#technology">Technology</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Triveniverse. All rights reserved.</span>
+      <nav aria-label="Legal"><a href="#">Privacy policy</a><a href="#">Terms of use</a><a href="#">Cookies</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Client logos: try assets/logos/<id>.svg, .png, .jpg, then show the name. */
+document.querySelectorAll(".clients li[data-logo]").forEach(function (li) {
+  var img = li.querySelector("img"), exts = ["svg", "png", "jpg"], i = 0;
+  function next() {
+    if (i >= exts.length) { li.classList.add("nologo"); return; }
+    img.src = "assets/logos/" + li.dataset.logo + "." + exts[i++];
+  }
+  img.addEventListener("error", next);
+  next();
+});
+var CONTACT_EMAIL = "info@triveniverse.com";
+document.getElementById("contact-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var body = "Name: " + f.name.value + "\nOrganisation: " + f.org.value + "\nSubject: " + f.type.value + "\n\n" + f.message.value;
+  window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Enquiry: " + f.type.value) + "&body=" + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
